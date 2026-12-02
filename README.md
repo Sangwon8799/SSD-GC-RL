@@ -4,8 +4,11 @@
 강화학습으로 배운다. 실제 SSD 대신 직접 지은 페이지 매핑 FTL 시뮬레이터(Python)를 환경으로 쓰고, 그 시뮬레이터가 맞게 동작한다는 것을
 손계산 · 이론식 · 발표된 수치로 먼저 보였다.
 
-- 팀: 20232195 지상원 · [팀원 학번 · 이름]
+- 팀: 20232195 지상원(https://github.com/Sangwon8799) · [팀원 학번 · 이름 · GitHub 주소]
 - 저장소: https://github.com/Sangwon8799/SSD-GC-RL
+- **보고서(PPT)**: [`docs/SSD-GC-RL_slides.pdf`](docs/SSD-GC-RL_slides.pdf)(GitHub 에서 바로 보인다) · 원본 [`docs/SSD-GC-RL_slides.pptx`](docs/SSD-GC-RL_slides.pptx)
+- **학습된 모델**: [`models/`](models/) — https://github.com/Sangwon8799/SSD-GC-RL/tree/main/models
+  (보고한 155판 · 판마다 검증 시드로 고른 `best.pt` 와 `config.json` · 합 약 8.5 MB · 불러오는 법은 아래 「학습된 모델」 절)
 
 ## 무엇을 하나
 
@@ -153,7 +156,11 @@ python scripts/plot_results.py                                 # results/figures
 
 ## 학습된 모델
 
-`models/` 에 판마다 검증 시드로 고른 체크포인트(`best.pt`)와 그 설정(`config.json`)이 있다. 불러오는 법:
+링크: https://github.com/Sangwon8799/SSD-GC-RL/tree/main/models
+
+`models/` 에 판마다 검증 시드로 고른 체크포인트(`best.pt`)와 그 설정(`config.json`) · 평가 기록(`done.json` · `eval_log.csv`)이 있다
+(155판 · 파일 590개 · 합 약 8.5 MB — 저장소를 `git clone` 하거나 GitHub 의 **Code → Download ZIP** 으로 받으면 함께 받아진다).
+판 이름은 `<실험>-<알고리즘>-<워크로드나 설정>-s<학습 시드>` 꼴이다(예: `r2-dqn-hc90-10-s0` = E2 · Double DQN · hc90-10 · 학습 시드 0 · `r3-dqn-gamma0.5-pool-s1` = E3 · 할인율 0.5 · 다섯을 섞어 배움 · 시드 1). 불러오는 법(저장소 맨 위에서):
 
 ```python
 import json, torch, sys
@@ -161,9 +168,10 @@ sys.path.insert(0, "scripts")
 from train_rule import build                      # 첫 설계의 판은 train.build_agent
 from ssdgc.rule_env import RuleAgentPolicy
 from ssdgc.env import run_policy
-cfg = json.load(open("models/<판>/config.json"))
+run = "models/r2-dqn-hc90-10-s0"                  # 다른 판도 같은 꼴(r2 · r3 · r4 · r7 = 최종 설계)
+cfg = json.load(open(f"{run}/config.json"))
 agent = build(cfg)
-agent.load_state_dict(torch.load("models/<판>/best.pt", weights_only=False))
+agent.load_state_dict(torch.load(f"{run}/best.pt", weights_only=False))
 pol = RuleAgentPolicy(agent, cfg["M"], stochastic=bool(cfg["eval_stochastic"]), acts=cfg["acts"], drop=cfg["drop"])
 print(run_policy(pol, "hc90-10", seed=100)["waf"])
 ```
