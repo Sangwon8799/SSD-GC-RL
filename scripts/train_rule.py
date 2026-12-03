@@ -1,6 +1,10 @@
 """Train one rule-choosing agent (idempotent).  Same run-directory layout as scripts/train.py.
 
     python scripts/train_rule.py --exp-id r2-dqn-hc80-20-s0 --algo dqn --workload hc80-20 --seed 0
+    python scripts/train_rule.py --exp-id r8-ppo-hc80-20-s0 --algo ppo --workload hc80-20 --seed 0 --eval-stochastic 1
+    python scripts/train_rule.py --exp-id r9-ucb-hc80-20-s0 --algo ucb --workload hc80-20 --seed 0
+
+--algo: dqn | reinforce | a2c | ppo  (RL agents, discount --gamma)  and  eps | ucb | ts | linucb  (bandits, no discount).
 
 Budget is counted in GC decisions (like train.py); one agent step = M decisions with the chosen rule.
 Validation (two seeds, never used for training or testing) every --eval-every episodes keeps the best
@@ -19,16 +23,33 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
+from ssdgc.agents.rule_ac import RuleA2C, RulePPO  # noqa: E402
 from ssdgc.agents.rule_agents import RuleDQN, RuleReinforce  # noqa: E402
+from ssdgc.agents.rule_bandits import BanditEpsGreedy, BanditThompson, BanditUCB, LinUCB  # noqa: E402
 from ssdgc.env import run_policy  # noqa: E402
 from ssdgc.rule_env import BETAS, N_RULE_FEAT, FixedBeta, RuleAgentPolicy, RuleEnv  # noqa: E402
+
+
+PG_ALGOS = ("reinforce", "a2c", "ppo")          # policy-gradient agents: the policy is the distribution
+BANDITS = {"eps": BanditEpsGreedy, "ucb": BanditUCB, "ts": BanditThompson, "linucb": LinUCB}
+DIAG = ("entropy", "kl", "clip_frac", "value_loss")
 
 
 def build(cfg):
     kw = dict(gamma=cfg["gamma"], lr=cfg["lr"], hidden=cfg["hidden"], seed=cfg["seed"], reward_shift=cfg["reward_shift"])
     n_act = len(cfg["acts"])
-    if cfg["algo"] == "dqn":
+    algo = cfg["algo"]
+    if algo == "dqn":
         return RuleDQN(N_RULE_FEAT, n_act, eps_decay_steps=int(cfg["eps_frac"] * cfg["n_steps"]), **kw)
+    if algo == "a2c":
+        return RuleA2C(N_RULE_FEAT, n_act, entropy=cfg["entropy"], n_step=cfg.get("nstep", 16), lr_v=cfg["lr"], **kw)
+    if algo == "ppo":
+        return RulePPO(N_RULE_FEAT, n_act, entropy=cfg["entropy"], lam=cfg.get("lam", 0.95), clip=cfg.get("clip", 0.2),
+                       epochs=cfg.get("epochs", 10), rollout=cfg.get("rollout", 50), minibatch=cfg.get("minibatch", 0),
+                       vf_coef=cfg.get("vf_coef", 0.5), **kw)
+    if algo in BANDITS:
+        return BANDITS[algo](N_RULE_FEAT, n_act, epsilon=cfg.get("bandit_eps", 0.1), alpha=cfg.get("linucb_alpha", 1.0),
+                             centre=1.0 + cfg["reward_shift"], seed=cfg["seed"])
     return RuleReinforce(N_RULE_FEAT, n_act, entropy=cfg["entropy"], **kw)
 
 
@@ -48,7 +69,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--exp-id", required=True)
     ap.add_argument("--runs", default="runs")
-    ap.add_argument("--algo", default="dqn", choices=["dqn", "reinforce"])
+    ap.add_argument("--algo", default="dqn", choices=["dqn", "reinforce", "a2c", "ppo"] + list(BANDITS))
     ap.add_argument("--workload", default="hc80-20")
     ap.add_argument("--pool", default="")
     ap.add_argument("--op", type=float, default=0.14)
@@ -61,6 +82,15 @@ def main():
     ap.add_argument("--hidden", type=int, default=64)
     ap.add_argument("--entropy", type=float, default=0.01)
     ap.add_argument("--eps-frac", type=float, default=0.3)
+    ap.add_argument("--nstep", type=int, default=16, help="A2C: steps per update (n-step returns)")
+    ap.add_argument("--lam", type=float, default=0.95, help="PPO: GAE lambda")
+    ap.add_argument("--clip", type=float, default=0.2, help="PPO: clip range epsilon")
+    ap.add_argument("--epochs", type=int, default=10, help="PPO: passes K over one batch")
+    ap.add_argument("--rollout", type=int, default=50, help="PPO: steps T per batch")
+    ap.add_argument("--minibatch", type=int, default=0, help="PPO: minibatch size (0 = the whole batch)")
+    ap.add_argument("--vf-coef", type=float, default=0.5, help="PPO: value-loss coefficient c1")
+    ap.add_argument("--bandit-eps", type=float, default=0.1, help="epsilon-greedy bandit: epsilon (fixed)")
+    ap.add_argument("--linucb-alpha", type=float, default=1.0, help="LinUCB: width of the confidence bonus")
     ap.add_argument("--acts", default="0,1,2,3", help="indices into BETAS = (0, 0.5, 1, 2)")
     ap.add_argument("--drop", default="", help="observation features to zero (ablation)")
     ap.add_argument("--eval-every", type=int, default=10)
@@ -84,7 +114,9 @@ def main():
     cfg = dict(algo=a.algo, workload=a.workload, pool=pool, op=a.op, seed=a.seed, decisions=a.decisions, M=a.M,
                episode_len=a.episode_len, gamma=a.gamma, lr=a.lr, hidden=a.hidden, entropy=a.entropy,
                eps_frac=a.eps_frac, acts=acts, drop=drop, eval_stochastic=a.eval_stochastic, n_steps=n_steps,
-               reward_shift=-shift, betas=[BETAS[k] for k in acts])
+               reward_shift=-shift, betas=[BETAS[k] for k in acts], nstep=a.nstep, lam=a.lam, clip=a.clip,
+               epochs=a.epochs, rollout=a.rollout, minibatch=a.minibatch, vf_coef=a.vf_coef, bandit_eps=a.bandit_eps,
+               linucb_alpha=a.linucb_alpha)
     json.dump(cfg, open(os.path.join(run_dir, "config.json"), "w"), indent=2)
     agent = build(cfg)
     env = RuleEnv(a.workload, op=a.op, M=a.M, episode_len=a.episode_len, seed=a.seed, workload_pool=pool or None,
@@ -94,7 +126,7 @@ def main():
     tlog = open(os.path.join(run_dir, "train_log.csv"), "w", newline="")
     tw = csv.writer(tlog)
     tw.writerow(["episode", "decisions", "workload", "ep_waf", "ep_return", "epsilon", "loss", "wall_s"] +
-                [f"a{k}" for k in range(len(acts))])
+                [f"a{k}" for k in range(len(acts))] + list(DIAG))
     elog = open(os.path.join(run_dir, "eval_log.csv"), "w", newline="")
     ew = csv.writer(elog)
     ew.writerow(["episode", "decisions", "eval_waf", "wall_s"])
@@ -102,6 +134,7 @@ def main():
     best_path = os.path.join(run_dir, "best.pt")
     t0 = time.time()
     ep = 0
+    ep_wafs = []
     while agent.steps < n_steps:
         obs, info = env.reset(seed=a.seed * 100_000 + ep)
         ret, counts = 0.0, np.zeros(len(acts))
@@ -117,9 +150,11 @@ def main():
         if hasattr(agent, "end_episode"):
             agent.end_episode(last_obs=obs)
         ep += 1
+        ep_wafs.append(env.episode_waf())
         eps = agent.epsilon() if hasattr(agent, "epsilon") else float("nan")
         tw.writerow([ep, agent.steps * a.M, info["workload"], round(env.episode_waf(), 5), round(ret, 4), round(eps, 4),
-                     round(agent.last_loss, 6), round(time.time() - t0, 1)] + list((counts / counts.sum()).round(3)))
+                     round(agent.last_loss, 6), round(time.time() - t0, 1)] + list((counts / counts.sum()).round(3)) +
+                    [round(getattr(agent, "diag", {}).get(k, float("nan")), 6) for k in DIAG])
         tlog.flush()
         if ep % a.eval_every == 0 or agent.steps >= n_steps:
             w = [x for wl in val_wls for x in evaluate(agent, cfg, wl, val_seeds, warm=2.0, meas=2.0)]
@@ -132,11 +167,15 @@ def main():
     wall = time.time() - t0
     trained_steps = agent.steps
     torch.save(agent.state_dict(), os.path.join(run_dir, "model.pt"))
+    extra = {"train_waf_last20pct": round(float(np.mean(ep_wafs[-max(len(ep_wafs) // 5, 1):])), 5)}   # while still exploring
+    if a.algo in BANDITS:                           # what the bandit believes at the end: mean payoff and pulls per arm
+        extra["bandit_q_final"] = [round(float(x), 5) for x in agent.q()]
+        extra["bandit_pulls_final"] = [int(x) for x in agent.count]
     seeds = [int(x) for x in a.final_eval_seeds.split(",")]
     wls = pool or [a.workload]
     final = {wl: evaluate(agent, cfg, wl, seeds) for wl in wls}
     other = {}
-    if a.algo == "reinforce":                       # the other way of acting, for the record
+    if a.algo in PG_ALGOS:                          # the other way of acting, for the record
         cfg2 = dict(cfg, eval_stochastic=0 if cfg["eval_stochastic"] else 1)
         other = {wl: evaluate(agent, cfg2, wl, seeds) for wl in wls}
     agent.load_state_dict(torch.load(best_path, weights_only=False))
@@ -150,7 +189,7 @@ def main():
                 final_waf=final, best_waf=best,
                 best_val=round(best_val, 5), best_ep=best_ep, val_seeds=val_seeds, eval_seeds=seeds,
                 choices_best=choices, betas=list(BETAS), final_waf_other_mode=other,
-                eval_mode="stochastic" if cfg["eval_stochastic"] else "argmax")
+                eval_mode="stochastic" if cfg["eval_stochastic"] else "argmax", **extra)
     json.dump(done, open(os.path.join(run_dir, "done.json"), "w"), indent=2)
     print(f"{a.exp_id}: done in {wall:.0f}s  final={ {k: round(float(np.mean(v)), 4) for k, v in final.items()} }"
           f"  best={ {k: round(float(np.mean(v)), 4) for k, v in best.items()} } (ep {best_ep})  choices={choices}")
