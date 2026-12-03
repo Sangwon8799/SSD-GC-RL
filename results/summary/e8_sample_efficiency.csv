@@ -1,0 +1,5 @@
+algo,n_runs,median_first_decisions_within_1pct,mean_train_wall_s
+dqn,25,96000,95.0
+reinforce,25,128000,77.3
+a2c,25,64000,58.6
+ppo,25,160000,64.7

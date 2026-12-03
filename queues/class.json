@@ -1,0 +1,2702 @@
+[
+ {
+  "id": "r8-ppo-uniform-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "uniform",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-hc80-20-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-hc90-10-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-zipf1.0-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-shift90-10-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-uniform-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "uniform",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-hc80-20-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-hc90-10-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-zipf1.0-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-shift90-10-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-uniform-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "uniform",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-hc80-20-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-hc90-10-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-zipf1.0-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-shift90-10-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-uniform-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "uniform",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-hc80-20-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-hc90-10-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-zipf1.0-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-shift90-10-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-uniform-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "uniform",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-hc80-20-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-hc90-10-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-zipf1.0-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-ppo-shift90-10-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ppo",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--lr",
+   "3e-4"
+  ]
+ },
+ {
+  "id": "r8-a2c-uniform-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "uniform",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-hc80-20-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-hc90-10-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-zipf1.0-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-shift90-10-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-uniform-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "uniform",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-hc80-20-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-hc90-10-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-zipf1.0-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-shift90-10-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-uniform-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "uniform",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-hc80-20-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-hc90-10-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-zipf1.0-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-shift90-10-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-uniform-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "uniform",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-hc80-20-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-hc90-10-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-zipf1.0-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-shift90-10-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-uniform-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "uniform",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-hc80-20-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-hc90-10-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-zipf1.0-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r8-a2c-shift90-10-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "a2c",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000",
+   "--eval-stochastic",
+   "1",
+   "--nstep",
+   "16"
+  ]
+ },
+ {
+  "id": "r9-eps-uniform-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "uniform",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-hc80-20-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-hc90-10-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-zipf1.0-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-shift90-10-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-uniform-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "uniform",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-hc80-20-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-hc90-10-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-zipf1.0-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-shift90-10-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-uniform-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "uniform",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-hc80-20-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-hc90-10-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-zipf1.0-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-shift90-10-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-uniform-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "uniform",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-hc80-20-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-hc90-10-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-zipf1.0-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-shift90-10-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-uniform-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "uniform",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-hc80-20-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-hc90-10-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-zipf1.0-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-eps-shift90-10-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "eps",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-uniform-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "uniform",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-hc80-20-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-hc90-10-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-zipf1.0-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-shift90-10-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-uniform-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "uniform",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-hc80-20-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-hc90-10-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-zipf1.0-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-shift90-10-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-uniform-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "uniform",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-hc80-20-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-hc90-10-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-zipf1.0-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-shift90-10-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-uniform-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "uniform",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-hc80-20-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-hc90-10-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-zipf1.0-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-shift90-10-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-uniform-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "uniform",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-hc80-20-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-hc90-10-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-zipf1.0-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ucb-shift90-10-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ucb",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-uniform-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "uniform",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-hc80-20-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-hc90-10-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-zipf1.0-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-shift90-10-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-uniform-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "uniform",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-hc80-20-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-hc90-10-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-zipf1.0-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-shift90-10-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-uniform-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "uniform",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-hc80-20-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-hc90-10-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-zipf1.0-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-shift90-10-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-uniform-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "uniform",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-hc80-20-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-hc90-10-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-zipf1.0-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-shift90-10-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-uniform-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "uniform",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-hc80-20-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-hc90-10-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-zipf1.0-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-linucb-shift90-10-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "linucb",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-uniform-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "uniform",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-hc80-20-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-hc90-10-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-zipf1.0-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-shift90-10-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-uniform-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "uniform",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-hc80-20-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-hc90-10-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-zipf1.0-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-shift90-10-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-uniform-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "uniform",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-hc80-20-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-hc90-10-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-zipf1.0-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-shift90-10-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-uniform-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "uniform",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-hc80-20-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-hc90-10-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-zipf1.0-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-shift90-10-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-uniform-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "uniform",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-hc80-20-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-hc90-10-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-zipf1.0-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-dqn-g0-shift90-10-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "dqn",
+   "--gamma",
+   "0",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-uniform-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "uniform",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-hc80-20-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-hc90-10-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-zipf1.0-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-shift90-10-s0",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "0",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-uniform-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "uniform",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-hc80-20-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-hc90-10-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-zipf1.0-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-shift90-10-s1",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "1",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-uniform-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "uniform",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-hc80-20-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-hc90-10-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-zipf1.0-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-shift90-10-s2",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "2",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-uniform-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "uniform",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-hc80-20-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-hc90-10-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-zipf1.0-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-shift90-10-s3",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "3",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-uniform-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "uniform",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-hc80-20-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "hc80-20",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-hc90-10-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-zipf1.0-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ },
+ {
+  "id": "r9-ts-shift90-10-s4",
+  "script": "train_rule.py",
+  "args": [
+   "--algo",
+   "ts",
+   "--workload",
+   "shift90-10",
+   "--seed",
+   "4",
+   "--decisions",
+   "400000"
+  ]
+ }
+]

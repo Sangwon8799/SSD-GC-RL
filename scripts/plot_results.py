@@ -1,6 +1,7 @@
 """Make every results graph and summary table from the raw run outputs.
 
     python scripts/plot_results.py          # -> results/figures/*.png, results/summary/*.csv
+    python scripts/plot_results.py e8 e9    # only the named groups (e1 direct e2 curves e3 e4 timing e8 e9)
 
 Reads runs/*/done.json, runs/*/eval_log.csv and results/** only; safe to re-run at any time
 (experiments that have not finished yet are simply left out, and the number of seeds behind every
@@ -14,6 +15,7 @@ import json
 import math
 import os
 import statistics as st
+import sys
 from collections import defaultdict
 
 import matplotlib
@@ -207,6 +209,170 @@ def plot_curves():
     save(fig, "learning_curves.png")
 
 
+# ---- E8 (A2C, PPO) and E9 (bandits): same problem, same budget, same seeds as E2
+CLASS = ["dqn", "reinforce", "a2c", "ppo"]
+BANDIT = ["eps", "ucb", "ts", "linucb", "dqn-g0"]
+RNAME.update({"a2c": "rule A2C", "ppo": "rule PPO", "eps": "eps-greedy bandit", "ucb": "UCB bandit",
+              "ts": "Thompson bandit", "linucb": "LinUCB (contextual)", "dqn-g0": "DQN gamma 0 (contextual)"})
+RCOL.update({"a2c": "#7a4fa3", "ppo": "#c2571a", "eps": "#6b7280", "ucb": "#4b5563", "ts": "#9ca3af",
+             "linucb": "#2f5d8a", "dqn-g0": "#5b8db8"})
+
+
+def run_id(k, wl, s):
+    if k in ("dqn", "reinforce"):
+        return f"r2-{k}-{wl}-s{s}"
+    return f"r8-{k}-{wl}-s{s}" if k in ("a2c", "ppo") else f"r9-{k}-{wl}-s{s}"
+
+
+def rvals(k, wl, which="best_waf"):
+    out = []
+    for s in range(5):
+        r = run_mean(run_id(k, wl, s), which)
+        if r is not None and wl in r:
+            out.append(r[wl])
+    return out
+
+
+def done(rid):
+    p = os.path.join(ROOT, "runs", rid, "done.json")
+    return json.load(open(p)) if os.path.exists(p) else None
+
+
+def plot_e8():
+    keys = ["beta0", "beta1", "alt0-1", "alt0-2"] + CLASS
+    os.makedirs(SUM, exist_ok=True)
+    for which in ("best_waf", "final_waf"):
+        with open(os.path.join(SUM, f"e8_class_{which}.csv"), "w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["workload", "policy", "n", "mean", "ci95_half"])
+            fig, ax = plt.subplots(figsize=(12, 5.5))
+            width = 0.8 / len(keys)
+            for i, wl in enumerate(WLS):
+                for j, k in enumerate(keys):
+                    v = rule_base(k, wl) if k in RULES else rvals(k, wl, which)
+                    if not v:
+                        continue
+                    m, h = ci(v)
+                    w.writerow([wl, k, len(v), round(m, 4), round(h, 4)])
+                    ax.errorbar(i - 0.4 + (j + 0.5) * width, m, yerr=h, fmt="s" if k in RULES else "o", color=RCOL[k],
+                                mfc="white" if k in RULES else RCOL[k], label=RNAME[k] if i == 0 else None, capsize=2)
+            ax.set_xticks(range(len(WLS)))
+            ax.set_xticklabels(WLS)
+            ax.set_ylabel("WAF at OP 14% (lower is better, 95% CI)")
+            ax.set_title("E8 - DQN, REINFORCE, A2C, PPO on the rule choice (5 training seeds each)")
+            ax.legend(fontsize=7, ncol=2)
+            save(fig, f"e8_class_{which}.png")
+    fig, axes = plt.subplots(2, 3, figsize=(15, 8))                 # learning curves (validation WAF)
+    for ax, wl in zip(axes.flat, WLS):
+        for a in CLASS:
+            cs = []
+            for s in range(5):
+                p = os.path.join(ROOT, "runs", run_id(a, wl, s), "eval_log.csv")
+                if os.path.exists(p):
+                    cs.append([(int(r["decisions"]), float(r["eval_waf"])) for r in rows(p)])
+            if not cs:
+                continue
+            n = min(len(c) for c in cs)
+            xs = [cs[0][i][0] for i in range(n)]
+            ax.plot(xs, [st.mean(c[i][1] for c in cs) for i in range(n)], color=RCOL[a], label=f"{RNAME[a]} (n={len(cs)})")
+        for b in ("beta1", "alt0-1"):
+            v = rule_base(b, wl)
+            if v:
+                ax.axhline(st.mean(v), color=RCOL[b], ls="--", lw=1, label=RNAME[b])
+        ax.set_title(wl)
+        ax.set_xlabel("GC decisions")
+        ax.set_ylabel("validation WAF")
+    axes.flat[-1].axis("off")
+    h, lab = axes.flat[0].get_legend_handles_labels()
+    axes.flat[-1].legend(h, lab, loc="center")
+    save(fig, "e8_learning_curves.png")
+    with open(os.path.join(SUM, "e8_sample_efficiency.csv"), "w", newline="") as fh:   # first validation within 1 % of the run's best
+        w = csv.writer(fh)
+        w.writerow(["algo", "n_runs", "median_first_decisions_within_1pct", "mean_train_wall_s"])
+        for a in CLASS:
+            hit, wall = [], []
+            for wl in WLS:
+                for s in range(5):
+                    p = os.path.join(ROOT, "runs", run_id(a, wl, s), "eval_log.csv")
+                    d = done(run_id(a, wl, s))
+                    if not os.path.exists(p) or not d:
+                        continue
+                    c = [(int(r["decisions"]), float(r["eval_waf"])) for r in rows(p)]
+                    best = min(v for _, v in c)
+                    hit.append(next(dec for dec, v in c if v <= best * 1.01))
+                    wall.append(d["train_wall_s"])
+            if hit:
+                w.writerow([a, len(hit), st.median(hit), round(st.mean(wall), 1)])
+    with open(os.path.join(SUM, "e8_ppo_diag.csv"), "w", newline="") as fh:            # the four numbers logged next to the return
+        w = csv.writer(fh)
+        w.writerow(["workload", "quantity", "n_seeds", "mean_first_10_episodes", "mean_last_25_episodes", "max_of_seed_mean"])
+        for wl in WLS:
+            for key in ("entropy", "kl", "clip_frac", "value_loss"):
+                cs = []
+                for s in range(5):
+                    p = os.path.join(ROOT, "runs", run_id("ppo", wl, s), "train_log.csv")
+                    if os.path.exists(p):
+                        r = rows(p)
+                        if r and key in r[0]:
+                            cs.append([float(x[key]) for x in r])
+                if not cs:
+                    continue
+                n = min(len(c) for c in cs)
+                ys = [st.mean(c[i] for c in cs) for i in range(n)]
+                w.writerow([wl, key, len(cs), round(st.mean(ys[:10]), 6), round(st.mean(ys[-25:]), 6), round(max(ys), 6)])
+
+
+def plot_e9():
+    """Bandits vs RL: test WAF of the selected and of the last policy, WAF while still learning, the arm the
+    frozen bandit plays, and what each bandit believes about every arm (mean payoff = 1 - mean victim u)."""
+    keys = ["beta0", "beta1", "random-beta", "alt0-1"] + BANDIT + ["dqn", "ppo"]
+    with open(os.path.join(SUM, "e9_bandit_waf.csv"), "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["workload", "policy", "n", "mean_selected", "ci95_selected", "mean_last", "ci95_last",
+                    "train_waf_last20pct", "frac_beta0", "frac_beta0.5", "frac_beta1", "frac_beta2"])
+        fig, ax = plt.subplots(figsize=(13, 5.5))
+        width = 0.8 / len(keys)
+        for i, wl in enumerate(WLS):
+            for j, k in enumerate(keys):
+                if k in RULES:
+                    v = rule_base(k, wl)
+                    if not v:
+                        continue
+                    m, h = ci(v)
+                    w.writerow([wl, k, len(v), round(m, 4), round(h, 4), "", "", "", "", "", "", ""])
+                else:
+                    v, vl = rvals(k, wl), rvals(k, wl, "final_waf")
+                    if not v:
+                        continue
+                    m, h = ci(v)
+                    ml, hl = ci(vl)
+                    ds = [d for d in (done(run_id(k, wl, s)) for s in range(5)) if d]
+                    tr = [d["train_waf_last20pct"] for d in ds if "train_waf_last20pct" in d]
+                    fr = [d["choices_best"][wl] for d in ds]
+                    w.writerow([wl, k, len(v), round(m, 4), round(h, 4), round(ml, 4), round(hl, 4),
+                                round(st.mean(tr), 4) if tr else ""] + [round(st.mean(x[b] for x in fr), 3) for b in range(4)])
+                ax.errorbar(i - 0.4 + (j + 0.5) * width, m, yerr=h, fmt="s" if k in RULES else "o", color=RCOL[k],
+                            mfc="white" if k in RULES else RCOL[k], label=RNAME[k] if i == 0 else None, capsize=2)
+        ax.set_xticks(range(len(WLS)))
+        ax.set_xticklabels(WLS)
+        ax.set_ylabel("WAF at OP 14% (lower is better, 95% CI)")
+        ax.set_title("E9 - bandits (no discount) vs RL agents (gamma 0.9) on the rule choice")
+        ax.legend(fontsize=7, ncol=2)
+        save(fig, "e9_bandit.png")
+    with open(os.path.join(SUM, "e9_bandit_q.csv"), "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["workload", "bandit", "beta", "n", "mean_payoff", "mean_pulls", "fixed_rule_waf"])
+        for wl in WLS:
+            for k in ("eps", "ucb", "ts"):
+                ds = [d for d in (done(run_id(k, wl, s)) for s in range(5)) if d and "bandit_q_final" in d]
+                if not ds:
+                    continue
+                for b, beta in enumerate(("0", "0.5", "1", "2")):
+                    fx = rule_base(f"beta{beta}", wl)
+                    w.writerow([wl, k, beta, len(ds), round(st.mean(d["bandit_q_final"][b] for d in ds), 5),
+                                round(st.mean(d["bandit_pulls_final"][b] for d in ds), 1), round(st.mean(fx), 4) if fx else ""])
+
+
 def pool_mean(rid):
     p = os.path.join(ROOT, "runs", rid, "done.json")
     if not os.path.exists(p):
@@ -280,14 +446,24 @@ def plot_timing():
 
 
 def main():
-    plot_e1()
-    plot_direct()
-    plot_e2("best_waf")
-    plot_e2("final_waf")
-    plot_curves()
-    plot_group("r3-dqn", "E3 - rule DQN, one knob at a time", "e3_rule.png")
-    plot_group("r4-dqn", "E4 - ablation (rule DQN)", "e4_rule.png")
-    plot_timing()
+    """python scripts/plot_results.py            -> every figure and summary table
+    python scripts/plot_results.py e8 e9      -> only the named groups"""
+    jobs = {
+        "e1": plot_e1,
+        "direct": plot_direct,
+        "e2": lambda: (plot_e2("best_waf"), plot_e2("final_waf")),
+        "curves": plot_curves,
+        "e3": lambda: plot_group("r3-dqn", "E3 - rule DQN, one knob at a time", "e3_rule.png"),
+        "e4": lambda: plot_group("r4-dqn", "E4 - ablation (rule DQN)", "e4_rule.png"),
+        "timing": plot_timing,
+        "e8": plot_e8,
+        "e9": plot_e9,
+    }
+    names = sys.argv[1:] or list(jobs)
+    for n in names:
+        if n not in jobs:
+            raise SystemExit(f"unknown group {n!r} - one of {', '.join(jobs)}")
+        jobs[n]()
     print("figures ->", FIG)
 
 

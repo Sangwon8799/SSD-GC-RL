@@ -1,0 +1,16 @@
+{
+ "ppo": {
+  "setting": "lr3e-4",
+  "args": [
+   "--lr",
+   "3e-4"
+  ]
+ },
+ "a2c": {
+  "setting": "n16",
+  "args": [
+   "--nstep",
+   "16"
+  ]
+ }
+}

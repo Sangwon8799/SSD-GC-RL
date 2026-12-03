@@ -1,20 +1,21 @@
 """Copy the selected checkpoints of the reported runs into models/ (small; committed with the code).
 
-For every run of the final design (r2-*, r3-*, r4-*, r7-*), the timing agents (e6-*) and the first design
-(d2-*, d3-*): config.json, done.json, eval_log.csv and the selected model (best.pt, or model.pkl for the
+For every run of the final design (r2-*, r3-*, r4-*, r7-*; r8-* A2C / PPO and their tuning runs r8t-*;
+r9-* bandits), the timing agents (e6-*) and the first design (d2-*, d3-*): config.json, done.json, eval_log.csv and the selected model (best.pt, or model.pkl for the
 tabular timing agent).  Also writes results/summary/runs.csv (one row per run).
     python scripts/collect_models.py
 """
 from __future__ import annotations
 
 import csv
+import filecmp
 import glob
 import json
 import os
 import shutil
 import statistics as st
 
-PREFIXES = ("r2-", "r3-", "r4-", "r7-", "e6-", "d2-", "d3-")
+PREFIXES = ("r2-", "r3-", "r4-", "r7-", "r8-", "r8t-", "r9-", "e6-", "d2-", "d3-")
 KEEP = ("config.json", "done.json", "eval_log.csv", "best.pt", "model.pkl")
 
 
@@ -29,11 +30,14 @@ def main():
             continue
         out = os.path.join("models", rid)
         os.makedirs(out, exist_ok=True)
-        for f in KEEP:
-            if os.path.exists(os.path.join(d, f)):
-                shutil.copy2(os.path.join(d, f), os.path.join(out, f))
-        if not any(os.path.exists(os.path.join(d, f)) for f in ("best.pt", "model.pkl")) and os.path.exists(os.path.join(d, "model.pt")):
-            shutil.copy2(os.path.join(d, "model.pt"), os.path.join(out, "model.pt"))   # timing DQN keeps its last model
+        od = os.path.join(out, "done.json")
+        collected = os.path.exists(od) and filecmp.cmp(os.path.join(d, "done.json"), od, shallow=False)
+        if not collected:                               # a run already in models/ is left as committed
+            for f in KEEP:
+                if os.path.exists(os.path.join(d, f)):
+                    shutil.copy2(os.path.join(d, f), os.path.join(out, f))
+            if not any(os.path.exists(os.path.join(d, f)) for f in ("best.pt", "model.pkl")) and os.path.exists(os.path.join(d, "model.pt")):
+                shutil.copy2(os.path.join(d, "model.pt"), os.path.join(out, "model.pt"))   # timing DQN keeps its last model
         n += 1
         dn = json.load(open(os.path.join(d, "done.json")))
         if "best_waf" in dn and dn["best_waf"]:

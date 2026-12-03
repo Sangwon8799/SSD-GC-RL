@@ -1,0 +1,31 @@
+algo,setting,args,workload,n_seeds,val_waf,test_waf
+ppo,base,,hc90-10,2,2.60535,2.64009
+ppo,base,,zipf1.0,2,3.21772,3.23282
+ppo,base,,mean-ratio,,1.0,
+ppo,K3,--epochs 3,hc90-10,2,2.60533,2.64276
+ppo,K3,--epochs 3,zipf1.0,2,3.22455,3.22661
+ppo,K3,--epochs 3,mean-ratio,,1.00106,
+ppo,clip0.1,--clip 0.1,hc90-10,2,2.58723,2.63381
+ppo,clip0.1,--clip 0.1,zipf1.0,2,3.21074,3.21897
+ppo,clip0.1,--clip 0.1,mean-ratio,,0.99544,
+ppo,lr3e-4,--lr 3e-4,hc90-10,2,2.58256,2.63168
+ppo,lr3e-4,--lr 3e-4,zipf1.0,2,3.20864,3.22031
+ppo,lr3e-4,--lr 3e-4,mean-ratio,,0.99422,
+ppo,lam0.9,--lam 0.9,hc90-10,2,2.5841,2.62899
+ppo,lam0.9,--lam 0.9,zipf1.0,2,3.2145,3.22286
+ppo,lam0.9,--lam 0.9,mean-ratio,,0.99542,
+ppo,T250mb50,--rollout 250 --minibatch 50,hc90-10,2,2.59412,2.6455
+ppo,T250mb50,--rollout 250 --minibatch 50,zipf1.0,2,3.22315,3.22136
+ppo,T250mb50,--rollout 250 --minibatch 50,mean-ratio,,0.99869,
+ppo,ent0,--entropy 0,hc90-10,2,2.59155,2.6226
+ppo,ent0,--entropy 0,zipf1.0,2,3.21353,3.21783
+ppo,ent0,--entropy 0,mean-ratio,,0.9967,
+a2c,n8,--nstep 8,hc90-10,2,2.62154,2.65769
+a2c,n8,--nstep 8,zipf1.0,2,3.25232,3.28147
+a2c,n8,--nstep 8,mean-ratio,,1.0,
+a2c,n16,--nstep 16,hc90-10,2,2.62012,2.65238
+a2c,n16,--nstep 16,zipf1.0,2,3.23956,3.25814
+a2c,n16,--nstep 16,mean-ratio,,0.99777,
+a2c,n32,--nstep 32,hc90-10,2,2.6415,2.70131
+a2c,n32,--nstep 32,zipf1.0,2,3.23769,3.2575
+a2c,n32,--nstep 32,mean-ratio,,1.00156,
