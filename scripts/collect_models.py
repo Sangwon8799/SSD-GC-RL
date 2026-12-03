@@ -1,8 +1,10 @@
 """Copy the selected checkpoints of the reported runs into models/ (small; committed with the code).
 
 For every run of the final design (r2-*, r3-*, r4-*, r7-*; r8-* A2C / PPO and their tuning runs r8t-*;
-r9-* bandits), the timing agents (e6-*) and the first design (d2-*, d3-*): config.json, done.json, eval_log.csv and the selected model (best.pt, or model.pkl for the
-tabular timing agent).  Also writes results/summary/runs.csv (one row per run).
+r9-* bandits; r11-* behaviour cloning / offline RL and their tuning runs r11t-*), the timing agents (e6-*) and the
+first design (d2-*, d3-*): config.json, done.json, eval_log.csv and the selected model (best.pt, or model.pkl for the
+tabular timing agent).  The offline runs (r11-*) also keep model.pt — the policy after the last update, which no
+environment step selected.  Also writes results/summary/runs.csv (one row per run).
     python scripts/collect_models.py
 """
 from __future__ import annotations
@@ -15,8 +17,9 @@ import os
 import shutil
 import statistics as st
 
-PREFIXES = ("r2-", "r3-", "r4-", "r7-", "r8-", "r8t-", "r9-", "e6-", "d2-", "d3-")
+PREFIXES = ("r2-", "r3-", "r4-", "r7-", "r8-", "r8t-", "r9-", "r11-", "r11t-", "e6-", "d2-", "d3-")
 KEEP = ("config.json", "done.json", "eval_log.csv", "best.pt", "model.pkl")
+KEEP_LAST = ("r11-",)                               # these also keep model.pt (the last policy)
 
 
 def main():
@@ -36,7 +39,9 @@ def main():
             for f in KEEP:
                 if os.path.exists(os.path.join(d, f)):
                     shutil.copy2(os.path.join(d, f), os.path.join(out, f))
-            if not any(os.path.exists(os.path.join(d, f)) for f in ("best.pt", "model.pkl")) and os.path.exists(os.path.join(d, "model.pt")):
+            if rid.startswith(KEEP_LAST) and os.path.exists(os.path.join(d, "model.pt")):
+                shutil.copy2(os.path.join(d, "model.pt"), os.path.join(out, "model.pt"))
+            elif not any(os.path.exists(os.path.join(d, f)) for f in ("best.pt", "model.pkl")) and os.path.exists(os.path.join(d, "model.pt")):
                 shutil.copy2(os.path.join(d, "model.pt"), os.path.join(out, "model.pt"))   # timing DQN keeps its last model
         n += 1
         dn = json.load(open(os.path.join(d, "done.json")))

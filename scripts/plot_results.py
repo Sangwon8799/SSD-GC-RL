@@ -1,7 +1,7 @@
 """Make every results graph and summary table from the raw run outputs.
 
     python scripts/plot_results.py          # -> results/figures/*.png, results/summary/*.csv
-    python scripts/plot_results.py e8 e9    # only the named groups (e1 direct e2 curves e3 e4 timing e8 e9)
+    python scripts/plot_results.py e8 e9    # only the named groups (e1 direct e2 curves e3 e4 timing e8 e9 e10 e11)
 
 Reads runs/*/done.json, runs/*/eval_log.csv and results/** only; safe to re-run at any time
 (experiments that have not finished yet are simply left out, and the number of seeds behind every
@@ -46,8 +46,17 @@ def rows(path):
     return list(csv.DictReader(open(path))) if os.path.exists(path) else []
 
 
+def run_path(rid, name="done.json"):
+    """A run's file: runs/ (just trained) first, then the copy committed under models/."""
+    for root in ("runs", "models"):
+        p = os.path.join(ROOT, root, rid, name)
+        if os.path.exists(p):
+            return p
+    return os.path.join(ROOT, "runs", rid, name)
+
+
 def run_mean(rid, key="best_waf"):
-    p = os.path.join(ROOT, "runs", rid, "done.json")
+    p = run_path(rid)
     if not os.path.exists(p):
         return None
     d = json.load(open(p))
@@ -234,7 +243,7 @@ def rvals(k, wl, which="best_waf"):
 
 
 def done(rid):
-    p = os.path.join(ROOT, "runs", rid, "done.json")
+    p = run_path(rid)
     return json.load(open(p)) if os.path.exists(p) else None
 
 
@@ -445,6 +454,186 @@ def plot_timing():
     save(fig, "e6_timing_pareto.png")
 
 
+# ---- E10 (real block traces): figure from the tables scripts/eval_trace.py wrote
+TRACES = ["fin1", "fin2", "fin1-v20", "fin1-v4"]
+
+
+def plot_e10():
+    waf = rows(os.path.join(SUM, "e10_trace_waf.csv"))
+    tr = rows(os.path.join(SUM, "e10_trace_transfer.csv"))
+    if not waf:
+        return
+    fig, ax = plt.subplots(figsize=(11, 5))
+    keys = [("alt", "best fixed alternation", "#9a6a1f", "s"), ("random-beta", "random beta", "#8a8580", "s")] + \
+           [(a, RNAME[a], RCOL[a], "o") for a in CLASS]
+    width = 0.8 / len(keys)
+    for i, t in enumerate(TRACES):
+        base = [float(r["test_waf"]) for r in waf if r["trace"] == t and "best-fixed" in r["note"].split()]
+        if not base:
+            continue
+        for j, (k, lab, col, mk) in enumerate(keys):
+            if k == "alt":
+                r = [x for x in waf if x["trace"] == t and "best-alt" in x["note"].split()]
+            elif k == "random-beta":
+                r = [x for x in waf if x["trace"] == t and x["policy"] == k]
+            else:
+                r = [x for x in waf if x["trace"] == t and x["kind"] == k and x["note"] == "chosen"]
+            if not r:
+                continue
+            d = (float(r[0]["test_waf"]) / base[0] - 1) * 100
+            h = None
+            if k in CLASS:
+                c = [x for x in tr if x["trace"] == t and x["algo"] == k and x["chosen"] == "1"]
+                if c:
+                    d, h = float(c[0]["diff_vs_best_fixed"]) / base[0] * 100, float(c[0]["ci95_diff_windows"]) / base[0] * 100
+            ax.errorbar(i - 0.4 + (j + 0.5) * width, d, yerr=h, fmt=mk, color=col, mfc="white" if mk == "s" else col,
+                        label=lab if i == 0 else None, capsize=2)
+    ax.axhline(0, color="#444", lw=1)
+    ax.set_xticks(range(len(TRACES)))
+    ax.set_xticklabels(TRACES)
+    ax.set_ylabel("WAF vs the best fixed rule of the trace, % (lower is better)")
+    ax.set_title("E10 - agents trained on synthetic workloads, replayed on real block traces (test windows 1-5)")
+    ax.legend(fontsize=8, ncol=2)
+    save(fig, "e10_trace_diff.png")
+
+
+# ---- E11 (behaviour cloning and offline RL on logged rule choices)
+LOGS = ["rand", "alt", "mix"]
+LOG_POLICY = {"rand": "random-beta", "alt": "alt0-1", "mix": "mix7"}
+OFF = ["bc", "odqn", "cql", "iql", "bcq"]
+RNAME.update({"bc": "behaviour cloning", "odqn": "DQN on the frozen log", "cql": "CQL", "iql": "IQL", "bcq": "BCQ",
+              "log-policy": "the logging policy", "dqn-online": "online DQN (E2)", "mix7": "mix of 7 rule policies"})
+RCOL.update({"bc": "#6b7280", "odqn": "#a64040", "cql": "#1f6b75", "iql": "#7a4fa3", "bcq": "#c2571a",
+             "log-policy": "#2b2b2b", "dqn-online": "#b07a1f"})
+
+
+def off_runs(algo, log, wl):
+    """[(done.json, config.json)] of the finished runs — runs/ first, then the copies committed under models/."""
+    out = []
+    for s in range(5):
+        rid = f"r11-{algo}-{log}-{wl}-s{s}"
+        if os.path.exists(run_path(rid)):
+            out.append((json.load(open(run_path(rid))), json.load(open(run_path(rid, "config.json")))))
+    return out
+
+
+DS_COLS = ["log", "workload", "seed", "n", "share_beta0", "share_beta0.5", "share_beta1", "share_beta2", "switch_rate",
+           "mean_reward", "log_waf"]
+
+
+def ds_rows():
+    """One row per log.  The logs are not kept (datasets/ is ignored); what they contained is: from runs/ds-*/done.json
+    when the logs were just made (results/offline/datasets.csv is rewritten), otherwise from that committed table."""
+    path = os.path.join(ROOT, "results", "offline", "datasets.csv")
+    found = sorted(glob.glob(os.path.join(ROOT, "runs", "ds-*", "done.json")))
+    if found:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(DS_COLS)
+            for p in found:
+                d = json.load(open(p))
+                w.writerow([d["policy"], d["workload"], d["seed"], d["n"]] + d["action_share"] +
+                           [d["switch_rate"], d["mean_reward"], d["log_waf"]])
+    return rows(path)
+
+
+def pred_waf(d, c):
+    """The WAF the learner's own Q promises for its greedy policy.  Q is in the units of the centred reward
+    r - shift with r = -(mean valid ratio of the victims), so the promised mean reward is
+    shift + (1 - gamma) * mean max_a Q, and in the steady state WAF = 1 / (1 - mean valid ratio)."""
+    v = d["offline"].get("pred_value")
+    if v is None:
+        return None
+    r = c["reward_shift"] + (1.0 - c["gamma"]) * v
+    return 1.0 / (1.0 + r) if r > -1.0 else float("inf")
+
+
+def plot_e11():
+    os.makedirs(SUM, exist_ok=True)
+    have = False
+    for which in ("final_waf", "best_waf"):
+        with open(os.path.join(SUM, f"e11_offline_{which}.csv"), "w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["workload", "log", "policy", "n", "mean", "ci95_half"])
+            fig, axes = plt.subplots(1, 3, figsize=(16, 5), sharey=False)
+            keys = ["log-policy", "dqn-online"] + OFF
+            width = 0.8 / len(keys)
+            for ax, log in zip(axes, LOGS):
+                for i, wl in enumerate(WLS):
+                    for j, k in enumerate(keys):
+                        if k == "log-policy":
+                            v = rule_base(LOG_POLICY[log], wl)
+                        elif k == "dqn-online":
+                            v = rvals("dqn", wl, "best_waf")
+                        else:
+                            v = [st.mean(d[which][wl]) for d, _ in off_runs(k, log, wl)]
+                            have = have or bool(v)
+                        if not v:
+                            continue
+                        m, h = ci(v)
+                        w.writerow([wl, log, k, len(v), round(m, 4), round(h, 4)])
+                        base = st.mean(rule_base(LOG_POLICY[log], wl))
+                        ax.errorbar(i - 0.4 + (j + 0.5) * width, (m / base - 1) * 100, yerr=h / base * 100,
+                                    fmt="s" if k == "log-policy" else ("D" if k == "dqn-online" else "o"), color=RCOL[k],
+                                    mfc="white" if k in ("log-policy", "dqn-online") else RCOL[k],
+                                    label=RNAME[k] if i == 0 else None, capsize=2)
+                ax.axhline(0, color="#444", lw=1)
+                ax.set_xticks(range(len(WLS)))
+                ax.set_xticklabels(WLS, fontsize=8)
+                ax.set_title(f"log: {log} ({RNAME.get(LOG_POLICY[log], LOG_POLICY[log])})")
+                ax.set_ylim(-12, 30)
+            axes[0].set_ylabel("WAF vs the logging policy, % (lower is better, 95% CI over 5 seeds)")
+            axes[0].legend(fontsize=7)
+            fig.suptitle("E11 - learning the rule choice from a fixed log (" +
+                         ("policy after the last update" if which == "final_waf" else "checkpoint chosen on validation seeds") + ")")
+            save(fig, f"e11_offline_{which}.png")
+    if not have:
+        return
+    ds = ds_rows()
+    with open(os.path.join(SUM, "e11_datasets.csv"), "w", newline="") as fh:        # what the logs contain (main seeds 0-4)
+        w = csv.writer(fh)
+        w.writerow(["workload", "log", "n_seeds", "share_beta0", "share_beta0.5", "share_beta1", "share_beta2", "switch_rate",
+                    "mean_reward", "log_waf", "pairs_seen_of_16"])
+        for wl in WLS:
+            for log in LOGS:
+                r = [x for x in ds if x["workload"] == wl and x["log"] == log and int(x["seed"]) < 5]
+                if not r:
+                    continue
+                sup = [sum(1 for row in d["offline"]["data_support"] for x in row if x > 0) for d, _ in off_runs("bc", log, wl)]
+                w.writerow([wl, log, len(r)] + [round(st.mean(float(x[k]) for x in r), 4) for k in DS_COLS[4:8]] +
+                           [round(st.mean(float(x["switch_rate"]) for x in r), 4), round(st.mean(float(x["mean_reward"]) for x in r), 5),
+                            round(st.mean(float(x["log_waf"]) for x in r), 4), round(st.mean(sup), 2) if sup else ""])
+    with open(os.path.join(SUM, "e11_extrapolation.csv"), "w", newline="") as fh:   # what the learners believe off the log
+        w = csv.writer(fh)
+        w.writerow(["workload", "log", "algo", "n", "ood_greedy", "q_in", "q_out", "pred_waf", "final_waf", "collapsed_runs"])
+        for wl in WLS:
+            for log in LOGS:
+                for k in OFF:
+                    rs = off_runs(k, log, wl)
+                    if not rs:
+                        continue
+                    f = lambda key: [d["offline"][key] for d, _ in rs if d["offline"].get(key) is not None]  # noqa: E731
+                    pw = [x for x in (pred_waf(d, c) for d, c in rs) if x is not None and x != float("inf")]
+                    one = sum(1 for d, _ in rs if max(d["choices_final"][wl]) > 0.999)                      # one rule only
+                    w.writerow([wl, log, k, len(rs), round(st.mean(f("ood_greedy")), 4),
+                                round(st.mean(f("q_in")), 5) if f("q_in") else "", round(st.mean(f("q_out")), 5) if f("q_out") else "",
+                                round(st.mean(pw), 4) if pw else "", round(st.mean(st.mean(d["final_waf"][wl]) for d, _ in rs), 4), one])
+    fig, ax = plt.subplots(figsize=(9, 4.5))                                         # greedy actions outside the log
+    width = 0.8 / len(OFF)
+    for j, k in enumerate(OFF):
+        for i, log in enumerate(LOGS):
+            v = [d["offline"]["ood_greedy"] for wl in WLS for d, _ in off_runs(k, log, wl)]
+            if v:
+                ax.bar(i - 0.4 + (j + 0.5) * width, st.mean(v) * 100, width * 0.9, color=RCOL[k], label=RNAME[k] if i == 0 else None)
+    ax.set_xticks(range(len(LOGS)))
+    ax.set_xticklabels([f"log: {x}" for x in LOGS])
+    ax.set_ylabel("states of the log whose greedy action the log never took there, %")
+    ax.set_title("E11 - extrapolation: how often the learned policy leaves the log")
+    ax.legend(fontsize=8)
+    save(fig, "e11_out_of_log.png")
+
+
 def main():
     """python scripts/plot_results.py            -> every figure and summary table
     python scripts/plot_results.py e8 e9      -> only the named groups"""
@@ -458,6 +647,8 @@ def main():
         "timing": plot_timing,
         "e8": plot_e8,
         "e9": plot_e9,
+        "e10": plot_e10,
+        "e11": plot_e11,
     }
     names = sys.argv[1:] or list(jobs)
     for n in names:
