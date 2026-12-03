@@ -4,3 +4,5 @@ runs/
 checkpoints/
 *.log
 pilot/
+traces/
+datasets/
