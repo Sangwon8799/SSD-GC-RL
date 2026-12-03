@@ -43,12 +43,20 @@ def one(run, wl, seed=100):
     return float((ch[1:] != ch[:-1]).mean()), float(1.0 - (p ** 2).sum()), float(np.sort(p)[-2:].sum()), waf
 
 
+def run_dir(rid):
+    """runs/<id> if this machine trained it, else models/<id> (a fresh clone only has models/)."""
+    for root in ("runs", "models"):
+        if os.path.exists(f"{root}/{rid}/best.pt"):
+            return f"{root}/{rid}"
+    return None
+
+
 def main():
-    root = "runs" if os.path.isdir("runs") else "models"          # a fresh clone only has models/
     rows = []
     for name, prefix in RUNS:
         for wl in WLS:
-            r = [one(f"{root}/{prefix}-{wl}-s{s}", wl) for s in range(5) if os.path.exists(f"{root}/{prefix}-{wl}-s{s}/best.pt")]
+            dirs = [run_dir(f"{prefix}-{wl}-s{s}") for s in range(5)]
+            r = [one(d, wl) for d in dirs if d]
             if not r:
                 continue
             rows.append([name, wl, len(r)] + [round(st.mean(x[i] for x in r), 4) for i in range(4)])
