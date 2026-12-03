@@ -522,19 +522,28 @@ DS_COLS = ["log", "workload", "seed", "n", "share_beta0", "share_beta0.5", "shar
 
 
 def ds_rows():
-    """One row per log.  The logs are not kept (datasets/ is ignored); what they contained is: from runs/ds-*/done.json
-    when the logs were just made (results/offline/datasets.csv is rewritten), otherwise from that committed table."""
+    """One row per log.  The logs themselves are not kept (datasets/ is ignored); what they contained is in
+    results/offline/datasets.csv.  Logs made by the experiment queue (runs/ds-<log>-<workload>-s<seed>/done.json) are
+    merged into that table; any other run directory (a quick check such as ds-demo) is left out."""
     path = os.path.join(ROOT, "results", "offline", "datasets.csv")
-    found = sorted(glob.glob(os.path.join(ROOT, "runs", "ds-*", "done.json")))
-    if found:
+    table = {(r["log"], r["workload"], r["seed"]): [r[c] for c in DS_COLS] for r in rows(path)} if os.path.exists(path) else {}
+    fresh = False
+    for p in sorted(glob.glob(os.path.join(ROOT, "runs", "ds-*", "done.json"))):
+        d = json.load(open(p))
+        if os.path.basename(os.path.dirname(p)) != f"ds-{d['policy']}-{d['workload']}-s{d['seed']}":
+            continue
+        row = [str(x) for x in [d["policy"], d["workload"], d["seed"], d["n"]] + d["action_share"] +
+               [d["switch_rate"], d["mean_reward"], d["log_waf"]]]
+        key = (row[0], row[1], row[2])
+        fresh |= table.get(key) != row
+        table[key] = row
+    if fresh:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", newline="") as fh:
             w = csv.writer(fh)
             w.writerow(DS_COLS)
-            for p in found:
-                d = json.load(open(p))
-                w.writerow([d["policy"], d["workload"], d["seed"], d["n"]] + d["action_share"] +
-                           [d["switch_rate"], d["mean_reward"], d["log_waf"]])
+            for key in sorted(table, key=lambda k: (k[0], k[1], int(k[2]))):
+                w.writerow(table[key])
     return rows(path)
 
 
