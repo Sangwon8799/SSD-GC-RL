@@ -1,0 +1,1538 @@
+[
+ {
+  "id": "r11t-cql-c1-rand-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1-alt-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1-mix-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1-rand-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1-alt-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1-mix-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1-rand-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1-alt-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1-mix-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1-rand-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1-alt-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1-mix-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-cql-c10-rand-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-cql-c10-alt-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-cql-c10-mix-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-cql-c10-rand-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-cql-c10-alt-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-cql-c10-mix-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-cql-c10-rand-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-cql-c10-alt-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-cql-c10-mix-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-cql-c10-rand-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-cql-c10-alt-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-cql-c10-mix-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-cql-c100-rand-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-cql-c100-alt-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-cql-c100-mix-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-cql-c100-rand-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-cql-c100-alt-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-cql-c100-mix-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-cql-c100-rand-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-cql-c100-alt-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-cql-c100-mix-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-cql-c100-rand-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-cql-c100-alt-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-cql-c100-mix-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1000-rand-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1000-alt-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1000-mix-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1000-rand-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1000-alt-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1000-mix-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1000-rand-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1000-alt-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1000-mix-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1000-rand-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1000-alt-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-cql-c1000-mix-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "cql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1-rand-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1-alt-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1-mix-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1-rand-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1-alt-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1-mix-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1-rand-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1-alt-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1-mix-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1-rand-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1-alt-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1-mix-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1"
+  ]
+ },
+ {
+  "id": "r11t-iql-c10-rand-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-iql-c10-alt-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-iql-c10-mix-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-iql-c10-rand-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-iql-c10-alt-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-iql-c10-mix-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-iql-c10-rand-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-iql-c10-alt-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-iql-c10-mix-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-iql-c10-rand-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-iql-c10-alt-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-iql-c10-mix-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "10"
+  ]
+ },
+ {
+  "id": "r11t-iql-c100-rand-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-iql-c100-alt-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-iql-c100-mix-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-iql-c100-rand-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-iql-c100-alt-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-iql-c100-mix-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-iql-c100-rand-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-iql-c100-alt-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-iql-c100-mix-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-iql-c100-rand-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-iql-c100-alt-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-iql-c100-mix-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "100"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1000-rand-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1000-alt-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1000-mix-hc90-10-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-hc90-10-s10.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1000-rand-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1000-alt-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1000-mix-hc90-10-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-hc90-10-s11.npz",
+   "--workload",
+   "hc90-10",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1000-rand-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1000-alt-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1000-mix-zipf1.0-s10",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s10.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "10",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1000-rand-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/rand-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1000-alt-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/alt-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1000"
+  ]
+ },
+ {
+  "id": "r11t-iql-c1000-mix-zipf1.0-s11",
+  "script": "train_offline.py",
+  "args": [
+   "--algo",
+   "iql",
+   "--dataset",
+   "datasets/mix-zipf1.0-s11.npz",
+   "--workload",
+   "zipf1.0",
+   "--seed",
+   "11",
+   "--reward-scale",
+   "1000"
+  ]
+ }
+]

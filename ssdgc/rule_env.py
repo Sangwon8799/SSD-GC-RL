@@ -229,3 +229,32 @@ class MixBeta:
             self.beta = BETAS[int(self.rng.choice(len(BETAS), p=self.p))]
         self.k += 1
         return beta_victim(f, self.beta)
+
+
+class LogMixBeta:
+    """Baseline for E11: the `mix` logging policy on its own.  Every `episode_len` macro steps one of seven rule
+    policies is drawn at random — fixed beta 0 / 0.5 / 1 / 2, alternation 0 <-> 1, alternation 0 <-> 2, random."""
+
+    SUBS = (("fixed", 0.0), ("fixed", 0.5), ("fixed", 1.0), ("fixed", 2.0), ("alt", (0.0, 1.0)), ("alt", (0.0, 2.0)), ("random", None))
+
+    def __init__(self, M=64, seed=0, episode_len=50):
+        self.M, self.L, self.k = M, episode_len, 0
+        self.rng = np.random.default_rng(seed + 77)
+        self.sub, self.j, self.beta = self.SUBS[0], 0, BETAS[0]
+        self.name = "mix7"
+
+    def __call__(self, f):
+        if self.k % self.M == 0:
+            step = self.k // self.M
+            if step % self.L == 0:
+                self.sub, self.j = self.SUBS[int(self.rng.integers(len(self.SUBS)))], 0
+            kind, arg = self.sub
+            if kind == "fixed":
+                self.beta = arg
+            elif kind == "alt":
+                self.beta = arg[self.j % len(arg)]
+            else:
+                self.beta = BETAS[int(self.rng.integers(len(BETAS)))]
+            self.j += 1
+        self.k += 1
+        return beta_victim(f, self.beta)

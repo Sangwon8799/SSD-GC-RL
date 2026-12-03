@@ -250,6 +250,58 @@ def e9():
     return out
 
 
+# ---- added 2026-12-03 (night): offline RL and imitation on logged rule choices (lecture weeks 11-12)
+OFF_DATASETS = ("rand", "alt", "mix")    # logging policies: random rule / fixed alternation / seven rule policies mixed
+OFF_ALGOS = ("bc", "odqn", "cql", "iql", "bcq")
+OFF_SCALES = ("1", "10", "100", "1000")
+OFF_GRID = {algo: [(f"c{c}", ["--reward-scale", c]) for c in OFF_SCALES] for algo in ("cql", "iql")}
+
+
+def djob(policy, wl, seed):
+    return {"id": f"ds-{policy}-{wl}-s{seed}", "script": "make_rule_dataset.py",
+            "args": ["--policy", policy, "--workload", wl, "--seed", str(seed), "--decisions", str(RULE_DECISIONS)]}
+
+
+def e11_datasets():
+    """The logs: tuning seeds first (two workloads), then the main seeds (five workloads)."""
+    out = [djob(p, wl, s) for s in TUNE_SEEDS for wl in TUNE_WORKLOADS for p in OFF_DATASETS]
+    out += [djob(p, wl, s) for s in SEEDS for wl in WORKLOADS for p in OFF_DATASETS]
+    return out
+
+
+def ojob(i, algo, policy, wl, seed, extra=()):
+    return {"id": i, "script": "train_offline.py",
+            "args": ["--algo", algo, "--dataset", f"datasets/{policy}-{wl}-s{seed}.npz", "--workload", wl,
+                     "--seed", str(seed)] + list(extra)}
+
+
+def e11t():
+    """One knob, chosen on the validation WAF of the tuning seeds (scripts/pick_offline.py): the reward scale of
+    CQL and IQL.  The lecture's alpha = 1 and beta = 3 belong to rewards of size 1; here a reward is a mean
+    valid-page ratio whose differences are a few hundredths, and neither the CQL penalty nor the IQL weight is
+    scale-free.  BC has no such knob; the frozen-log DQN and BCQ take the scale chosen for CQL."""
+    out = []
+    for algo, grid in OFF_GRID.items():
+        for name, extra in grid:
+            for wl in TUNE_WORKLOADS:
+                for seed in TUNE_SEEDS:
+                    for p in OFF_DATASETS:
+                        out.append(ojob(f"r11t-{algo}-{name}-{p}-{wl}-s{seed}", algo, p, wl, seed, extra))
+    return out
+
+
+def e11(extra=None):
+    """Behaviour cloning and four offline learners on three logs: 5 workloads x 5 seeds, the seeds of E2."""
+    extra = extra or {}
+    out = []
+    for seed in SEEDS:
+        for wl in WORKLOADS:
+            for p in OFF_DATASETS:
+                for algo in OFF_ALGOS:
+                    out.append(ojob(f"r11-{algo}-{p}-{wl}-s{seed}", algo, p, wl, seed, extra.get(algo, ())))
+    return out
+
+
 def ordered():
     """One queue, most important first: if time runs out, what is finished is still a result."""
     e2_all = e2()
@@ -276,6 +328,11 @@ def main():
     if not os.path.exists("queues/class.json"):      # written by scripts/pick_tuned.py once the tuning runs are done
         json.dump(e8() + e9(), open("queues/class.json", "w"), indent=1)
     print("class", len(e8() + e9()))
+    json.dump(e11_datasets(), open("queues/offline_data.json", "w"), indent=1)
+    json.dump(e11t(), open("queues/offline_tune.json", "w"), indent=1)
+    if not os.path.exists("queues/offline.json"):    # written by scripts/pick_offline.py once the tuning runs are done
+        json.dump(e11(), open("queues/offline.json", "w"), indent=1)
+    print("offline", len(e11_datasets()), len(e11t()), len(e11()))
     from collections import Counter
     print(len(q), dict(Counter(i.split("-")[0] for i in ids)))
 

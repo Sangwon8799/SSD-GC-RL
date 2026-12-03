@@ -62,7 +62,8 @@ def live_ids() -> set[str]:
         except OSError:
             continue
         args = [x.decode(errors="replace") for x in c]
-        if any(x.endswith(("train.py", "train_timing.py", "train_rule.py")) for x in args) and "--exp-id" in args:
+        if any(x.endswith(("train.py", "train_timing.py", "train_rule.py", "train_offline.py", "make_rule_dataset.py"))
+               for x in args) and "--exp-id" in args:
             i = args.index("--exp-id")
             if i + 1 < len(args):
                 out.add(args[i + 1])

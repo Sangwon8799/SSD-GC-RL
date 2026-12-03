@@ -1,5 +1,6 @@
 """Baselines for the rule-choosing formulation (test seeds 100-104, OP 14 % unless given):
-fixed beta in (0, 0.5, 1, 2) and a uniformly random beta every 64 GCs.  -> results/baselines/rule.csv (idempotent)
+fixed beta in (0, 0.5, 1, 2), a uniformly random beta every 64 GCs, the fixed alternations and `mix7` (the logging
+policy of E11 that mixes seven rule policies).  -> results/baselines/rule.csv (idempotent)
 
     python scripts/run_rule_baselines.py [--op 0.14] [--workloads uniform,hc80-20,...]
 """
@@ -12,7 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from ssdgc.env import run_policy  # noqa: E402
-from ssdgc.rule_env import BETAS, AlternateBeta, FixedBeta, RandomBeta  # noqa: E402
+from ssdgc.rule_env import BETAS, AlternateBeta, FixedBeta, LogMixBeta, RandomBeta  # noqa: E402
 
 OUT = "results/baselines/rule.csv"
 
@@ -33,11 +34,13 @@ def main():
         w.writerow(["policy", "workload", "op", "seed", "waf"])
     for wl in a.workloads.split(","):
         for seed in (100, 101, 102, 103, 104):
-            for name in [f"beta{b:g}" for b in BETAS] + ["random-beta", "alt0-1", "alt0-2"]:
+            for name in [f"beta{b:g}" for b in BETAS] + ["random-beta", "alt0-1", "alt0-2", "mix7"]:
                 if (name, wl, str(a.op), str(seed)) in done:
                     continue
                 if name == "random-beta":
                     pol = RandomBeta(64, seed)
+                elif name == "mix7":
+                    pol = LogMixBeta(64, seed)
                 elif name.startswith("alt"):
                     pol = AlternateBeta(tuple(float(x) for x in name[3:].split("-")), 64)
                 else:

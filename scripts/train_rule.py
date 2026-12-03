@@ -26,6 +26,7 @@ import torch  # noqa: E402
 from ssdgc.agents.rule_ac import RuleA2C, RulePPO  # noqa: E402
 from ssdgc.agents.rule_agents import RuleDQN, RuleReinforce  # noqa: E402
 from ssdgc.agents.rule_bandits import BanditEpsGreedy, BanditThompson, BanditUCB, LinUCB  # noqa: E402
+from ssdgc.agents.rule_offline import OFFLINE, build_offline  # noqa: E402
 from ssdgc.env import run_policy  # noqa: E402
 from ssdgc.rule_env import BETAS, N_RULE_FEAT, FixedBeta, RuleAgentPolicy, RuleEnv  # noqa: E402
 
@@ -36,9 +37,11 @@ DIAG = ("entropy", "kl", "clip_frac", "value_loss")
 
 
 def build(cfg):
+    algo = cfg["algo"]
+    if algo in OFFLINE:                             # learners of scripts/train_offline.py (their own config keys)
+        return build_offline(cfg, N_RULE_FEAT)
     kw = dict(gamma=cfg["gamma"], lr=cfg["lr"], hidden=cfg["hidden"], seed=cfg["seed"], reward_shift=cfg["reward_shift"])
     n_act = len(cfg["acts"])
-    algo = cfg["algo"]
     if algo == "dqn":
         return RuleDQN(N_RULE_FEAT, n_act, eps_decay_steps=int(cfg["eps_frac"] * cfg["n_steps"]), **kw)
     if algo == "a2c":
