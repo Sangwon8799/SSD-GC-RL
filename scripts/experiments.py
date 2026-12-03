@@ -203,6 +203,53 @@ def e7b():
                                                   "--decisions", RULE_DECISIONS]) for seed in SEEDS]
 
 
+# ---- added 2026-12-03: actor-critic agents (lecture weeks 8-9) and bandit learners (week 5) on the rule choice
+TUNE_SEEDS = (10, 11)                    # tuning seeds: never used by the main runs (seeds 0-4)
+TUNE_WORKLOADS = ("hc90-10", "zipf1.0")
+PPO_GRID = [("base", []), ("K3", ["--epochs", "3"]), ("clip0.1", ["--clip", "0.1"]), ("lr3e-4", ["--lr", "3e-4"]),
+            ("lam0.9", ["--lam", "0.9"]), ("T250mb50", ["--rollout", "250", "--minibatch", "50"]),
+            ("ent0", ["--entropy", "0"])]
+A2C_GRID = [("n8", ["--nstep", "8"]), ("n16", ["--nstep", "16"]), ("n32", ["--nstep", "32"])]
+PG = ["--eval-stochastic", "1"]          # a policy-gradient agent's policy is the distribution
+
+
+def e8t():
+    """One knob at a time around the lecture / paper setting; the choice is made on the validation WAF only
+    (scripts/pick_tuned.py), on two workloads and two tuning seeds."""
+    out = []
+    for algo, grid in (("ppo", PPO_GRID), ("a2c", A2C_GRID)):
+        for name, extra in grid:
+            for wl in TUNE_WORKLOADS:
+                for seed in TUNE_SEEDS:
+                    out.append(rjob(f"r8t-{algo}-{name}-{wl}-s{seed}", ["--algo", algo, "--workload", wl, "--seed", seed,
+                                                                         "--decisions", RULE_DECISIONS] + PG + extra))
+    return out
+
+
+def e8(extra_ppo=(), extra_a2c=()):
+    """PPO and A2C on the main experiment: 5 workloads x 5 training seeds, same budget and seeds as E2."""
+    out = []
+    for algo, extra in (("ppo", list(extra_ppo)), ("a2c", list(extra_a2c))):
+        for seed in SEEDS:
+            for wl in WORKLOADS:
+                out.append(rjob(f"r8-{algo}-{wl}-s{seed}", ["--algo", algo, "--workload", wl, "--seed", seed,
+                                                            "--decisions", RULE_DECISIONS] + PG + extra))
+    return out
+
+
+def e9():
+    """Bandits on the same problem: stateless (eps-greedy, UCB, Thompson), contextual (LinUCB), and the same DQN
+    with gamma = 0 (a neural contextual bandit: it sees the state but values only the immediate reward)."""
+    out = []
+    for algo in ("eps", "ucb", "linucb", "dqn-g0", "ts"):
+        for seed in SEEDS:
+            for wl in WORKLOADS:
+                args = ["--algo", "dqn", "--gamma", "0"] if algo == "dqn-g0" else ["--algo", algo]
+                out.append(rjob(f"r9-{algo}-{wl}-s{seed}", args + ["--workload", wl, "--seed", seed,
+                                                                   "--decisions", RULE_DECISIONS]))
+    return out
+
+
 def ordered():
     """One queue, most important first: if time runs out, what is finished is still a result."""
     e2_all = e2()
@@ -224,6 +271,11 @@ def main():
     d = e3a() + e2a()
     json.dump(d, open("queues/direct.json", "w"), indent=1)
     print("direct", len(d))
+    json.dump(e8t(), open("queues/tune.json", "w"), indent=1)
+    print("tune", len(e8t()))
+    if not os.path.exists("queues/class.json"):      # written by scripts/pick_tuned.py once the tuning runs are done
+        json.dump(e8() + e9(), open("queues/class.json", "w"), indent=1)
+    print("class", len(e8() + e9()))
     from collections import Counter
     print(len(q), dict(Counter(i.split("-")[0] for i in ids)))
 

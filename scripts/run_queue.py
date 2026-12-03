@@ -7,8 +7,8 @@
   (nice 19, OMP_NUM_THREADS=1, one log file per job under runs/<ID>/stdout.log)
 * a job whose runs/<ID>/done.json exists is skipped (idempotent); a half-finished job resumes
   from its checkpoint
-* a new job is started only while the 1-minute load average is below --max-load and no site
-  build (`astro build`) is running on the machine
+* a new job is started only while the 1-minute load average is below --max-load, no site build
+  (`astro build` / `build-split.sh`) is running on the machine, and at least --min-avail-gb of memory is available
 """
 from __future__ import annotations
 
@@ -24,11 +24,31 @@ ROOT = os.path.join(HERE, "..")
 
 
 def site_build_running() -> bool:
+    """A site build = the build script itself or `astro build`, matched on whole argv tokens
+    (a substring match would also catch any shell command that merely mentions the name)."""
+    for p in os.listdir("/proc"):
+        if not p.isdigit():
+            continue
+        try:
+            c = open(f"/proc/{p}/cmdline", "rb").read().split(b"\0")
+        except OSError:
+            continue
+        a = [x.decode(errors="replace") for x in c if x]
+        if any(os.path.basename(x) == "build-split.sh" for x in a[:2]):
+            return True
+        if any(os.path.basename(x) in ("astro", "astro.js", "astro.mjs") and a[i + 1] == "build" for i, x in enumerate(a[:-1])):
+            return True
+    return False
+
+
+def avail_gb() -> float:
     try:
-        out = subprocess.run(["ps", "-eo", "args"], capture_output=True, text=True).stdout
-    except Exception:
-        return False
-    return any(("astro" in ln and " build" in ln and "ps -eo" not in ln) for ln in out.splitlines())
+        for ln in open("/proc/meminfo"):
+            if ln.startswith("MemAvailable:"):
+                return int(ln.split()[1]) / 1048576.0
+    except OSError:
+        pass
+    return float("inf")
 
 
 def live_ids() -> set[str]:
@@ -42,7 +62,7 @@ def live_ids() -> set[str]:
         except OSError:
             continue
         args = [x.decode(errors="replace") for x in c]
-        if any(x.endswith(("train.py", "train_timing.py")) for x in args) and "--exp-id" in args:
+        if any(x.endswith(("train.py", "train_timing.py", "train_rule.py")) for x in args) and "--exp-id" in args:
             i = args.index("--exp-id")
             if i + 1 < len(args):
                 out.add(args[i + 1])
@@ -67,6 +87,7 @@ def main():
     ap.add_argument("--parallel", type=int, default=2)
     ap.add_argument("--max-load", type=float, default=8.0)
     ap.add_argument("--runs", default="runs")
+    ap.add_argument("--min-avail-gb", type=float, default=3.0)
     ap.add_argument("--ignore-build", action="store_true",
                     help="start jobs even while a site build runs (only when the orchestrator allows it)")
     ap.add_argument("--parallel-file", default="", help="if this file exists, its integer overrides --parallel "
@@ -107,6 +128,8 @@ def main():
         while pending and len(running) < width:
             load = os.getloadavg()[0]
             if load >= a.max_load or (not a.ignore_build and (site_build_running() or time.time() - last_build < 120)):
+                break
+            if avail_gb() < a.min_avail_gb:
                 break
             if len(running) + len(adopted) >= width:
                 break
