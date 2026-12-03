@@ -1,0 +1,42 @@
+{
+ "fin1": {
+  "source": "Financial1.spc.bz2",
+  "asu": -1,
+  "page": 4096,
+  "sector": 512,
+  "records": 5334987,
+  "write_records": 4099354,
+  "page_writes": 7384396,
+  "footprint_pages": 946451
+ },
+ "fin2": {
+  "source": "Financial2.spc.bz2",
+  "asu": -1,
+  "page": 4096,
+  "sector": 512,
+  "records": 3699194,
+  "write_records": 653082,
+  "page_writes": 1029980,
+  "footprint_pages": 152048
+ },
+ "fin1-v20": {
+  "source": "Financial1.spc.bz2",
+  "asu": 20,
+  "page": 4096,
+  "sector": 512,
+  "records": 5334987,
+  "write_records": 384438,
+  "page_writes": 778208,
+  "footprint_pages": 62546
+ },
+ "fin1-v4": {
+  "source": "Financial1.spc.bz2",
+  "asu": 4,
+  "page": 4096,
+  "sector": 512,
+  "records": 5334987,
+  "write_records": 235836,
+  "page_writes": 622326,
+  "footprint_pages": 36666
+ }
+}

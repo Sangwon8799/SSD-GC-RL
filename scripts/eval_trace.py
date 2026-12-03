@@ -1,6 +1,7 @@
 """E10 — the trained rule-choosing agents on real block traces (evaluation only, no training).
 
     python scripts/eval_trace.py --trace fin1=traces/fin1.npy [--trace fin2=traces/fin2.npy ...] [--summary-only]
+    python scripts/eval_trace.py --trace fin1=traces/fin1.npy --only r2-dqn-hc90-10-s0 --out results/trace-demo   # a quick check
 
 A trace is the LPN array written by scripts/prep_spc.py (page writes in trace order, numbered by first appearance).
 The device is the one of every other experiment (256 blocks x 64 pages, OP 14 %, U logical pages); a trace page
@@ -20,6 +21,7 @@ Writes (idempotent, one row per policy x window):
     results/summary/e10_trace_waf.csv     per trace: baselines (best-fixed = lowest on the test windows, sel-fixed =
                                           lowest on window 0) and, per algorithm, the group chosen on window 0
     results/summary/e10_trace_transfer.csv  per trace x algorithm x training workload: test-window mean
+With --out DIR everything (the summaries too) goes to DIR, so a quick check leaves the committed results alone.
 """
 from __future__ import annotations
 
@@ -48,7 +50,8 @@ SYNTH = ["uniform", "hc80-20", "hc90-10", "zipf1.0", "shift90-10"]
 ALGOS = [("dqn", "r2-dqn"), ("reinforce", "r2-reinforce"), ("a2c", "r8-a2c"), ("ppo", "r8-ppo")]
 BASELINES = [f"beta{b:g}" for b in BETAS] + ["random-beta", "alt0-1", "alt0-2"]
 T95 = {2: 12.706, 3: 4.303, 4: 3.182, 5: 2.776, 6: 2.571}
-OUT = "results/trace"
+OUT = "results/trace"                       # --out replaces both
+SUMDIR = "results/summary"
 
 
 def ci95(v):
@@ -204,30 +207,34 @@ def summary(names):
                     rows.append([name, f"{algo}:{wl}", algo, wl, round(st.mean(waf[(p, 0)] for p in ps), 4),
                                  round(st.mean(seed_means), 4), round(ci95(seed_means), 4), round(ci95(win_means), 4),
                                  len(ps), "chosen" if wl == pick else "pool"])
-    os.makedirs("results/summary", exist_ok=True)
-    with open("results/summary/e10_trace_waf.csv", "w", newline="") as fh:
+    os.makedirs(SUMDIR, exist_ok=True)
+    with open(f"{SUMDIR}/e10_trace_waf.csv", "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["trace", "policy", "kind", "trained_on", "selection_window_waf", "test_waf", "ci95_seeds",
                     "ci95_windows", "n", "note"])
         w.writerows(rows)
-    with open("results/summary/e10_trace_transfer.csv", "w", newline="") as fh:
+    with open(f"{SUMDIR}/e10_trace_transfer.csv", "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["trace", "algo", "trained_on", "n_seeds", "selection_window_waf", "test_waf", "ci95_seeds",
                     "diff_vs_best_fixed", "ci95_diff_windows", "chosen"])
         w.writerows(trans)
-    json.dump(chosen, open("results/summary/e10_trace_chosen.json", "w"), indent=1)
+    json.dump(chosen, open(f"{SUMDIR}/e10_trace_chosen.json", "w"), indent=1)
     for r in rows:
         if r[9]:
             print(r)
 
 
 def main():
+    global OUT, SUMDIR
     ap = argparse.ArgumentParser()
     ap.add_argument("--trace", action="append", default=[], help="name=path.npy (repeatable)")
     ap.add_argument("--only", default="", help="comma-separated run ids (a quick check); default = every agent")
     ap.add_argument("--summary-only", action="store_true")
     ap.add_argument("--no-stats", action="store_true")
+    ap.add_argument("--out", default=OUT, help="where the per-trace tables go (default results/trace)")
     a = ap.parse_args()
+    if a.out != OUT:
+        OUT = SUMDIR = a.out
     torch.set_num_threads(1)
     os.makedirs(OUT, exist_ok=True)
     pairs = [t.split("=", 1) for t in a.trace]
