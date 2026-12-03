@@ -1,0 +1,32 @@
+{
+ "cql": {
+  "setting": "c10",
+  "args": [
+   "--reward-scale",
+   "10"
+  ]
+ },
+ "iql": {
+  "setting": "c10",
+  "args": [
+   "--reward-scale",
+   "10"
+  ]
+ },
+ "odqn": {
+  "setting": "c10",
+  "args": [
+   "--reward-scale",
+   "10"
+  ],
+  "note": "the scale chosen for CQL"
+ },
+ "bcq": {
+  "setting": "c10",
+  "args": [
+   "--reward-scale",
+   "10"
+  ],
+  "note": "the scale chosen for CQL"
+ }
+}

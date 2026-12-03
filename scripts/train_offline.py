@@ -163,10 +163,13 @@ def main():
     cnt = support(obs, act, n_act)
     off.update(data_action_share=[round(float((act == k).mean()), 4) for k in range(n_act)],
                data_support=cnt.tolist(), data_mean_reward=round(float(rew.mean()), 5))
-    agent.load_state_dict(torch.load(best_path, weights_only=False))
-    rec = []
-    best = {a.workload: evaluate(agent, cfg, a.workload, seeds, record=rec)}
-    choices = {a.workload: [round(float(x), 4) for x in np.mean(rec, axis=0)]}
+    if best_up == updates:                      # the last policy is the selected one: same policy, same test runs
+        best, choices = final, {a.workload: choices_final}
+    else:
+        agent.load_state_dict(torch.load(best_path, weights_only=False))
+        rec = []
+        best = {a.workload: evaluate(agent, cfg, a.workload, seeds, record=rec)}
+        choices = {a.workload: [round(float(x), 4) for x in np.mean(rec, axis=0)]}
     done = dict(exp_id=a.exp_id, train_wall_s=round(wall, 1), decisions=n * a.M, updates=updates, best_update=best_up,
                 final_waf=final, best_waf=best, best_val=round(best_val, 5), best_ep=best_up, val_seeds=val_seeds,
                 eval_seeds=seeds, choices_best=choices, choices_final={a.workload: choices_final}, betas=list(BETAS),
