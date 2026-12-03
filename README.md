@@ -1,10 +1,10 @@
-# SSD-GC-RL — SSD 가비지 컬렉션: 언제 지우고 무엇을 지울까
+# SSD-GC-RL — 강화학습 기반 SSD 가비지 컬렉션의 희생 블록 선택과 수행 시점 결정
 
 강화학습개론(2026년 2학기) 프로젝트. SSD 의 가비지 컬렉션(GC)에서 **어느 블록을 지울지(희생 블록)** 와 **언제 지울지(GC 시점)** 를
 강화학습으로 배운다. 실제 SSD 대신 직접 지은 페이지 매핑 FTL 시뮬레이터(Python)를 환경으로 쓰고, 그 시뮬레이터가 맞게 동작한다는 것을
 손계산 · 이론식 · 발표된 수치로 먼저 보였다.
 
-- 팀: 20232195 지상원(https://github.com/Sangwon8799) · [팀원 학번 · 이름 · GitHub 주소]
+- 팀: 20232195 지상원(https://github.com/Sangwon8799) · 20211187 박찬영(https://github.com/pcycoding) — 역할과 기여도(각 50%)는 보고서 28 · 29쪽
 - 저장소: https://github.com/Sangwon8799/SSD-GC-RL
 - **보고서(PPT)**: [`docs/SSD-GC-RL_slides.pdf`](docs/SSD-GC-RL_slides.pdf)(GitHub 에서 바로 보인다) · 원본 [`docs/SSD-GC-RL_slides.pptx`](docs/SSD-GC-RL_slides.pptx)
 - **학습된 모델**: [`models/`](models/) — https://github.com/Sangwon8799/SSD-GC-RL/tree/main/models
