@@ -1,0 +1,39 @@
+{
+  "algo": "bc",
+  "dataset": "rand-shift90-10-s3",
+  "workload": "shift90-10",
+  "pool": [],
+  "op": 0.14,
+  "seed": 3,
+  "n_transitions": 6250,
+  "decisions": 400000,
+  "updates": 3125,
+  "batch": 256,
+  "lr": 0.0003,
+  "gamma": 0.9,
+  "hidden": 64,
+  "M": 64,
+  "acts": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "drop": [],
+  "eval_stochastic": 0,
+  "betas": [
+    0.0,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "reward_scale": 1.0,
+  "reward_shift": -0.6568999886512756,
+  "target_rho": 0.005,
+  "cql_alpha": 1.0,
+  "iql_tau": 0.7,
+  "iql_beta": 3.0,
+  "iql_clip": 100.0,
+  "bcq_threshold": 0.3,
+  "bcq_lambda": 0.75
+}
